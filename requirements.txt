@@ -1,0 +1,6 @@
+flask==3.0.3
+flask-cors==4.0.1
+qrcode==7.4.2
+Pillow==12.2.0
+openpyxl==3.1.2
+pywin32==311
