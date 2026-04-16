@@ -1,34 +1,17 @@
-# Smart Meter QC Automation | Python Flask API
+   # Energy Meter QC Analytics - API to Excel Automation with Defect Alert System
+## Project Overview
+End-to-end data pipeline that collects real-time test data from energy meter testing bench APIs, 
+populates DNVGL-compliant Excel reports, and runs analytics to identify failure patterns.
 
-### 🎯 Problem Solved
-In Smart Meter production, QC engineers manually tested each unit and entered failure data into Excel. When error batches occurred, identifying trends was slow. Reporting 100+ DUT results per DNVGL standards took 3+ hours of manual copy-paste, delaying shipment decisions.
+## Key Features - Data Analyst Role
+1. **API Data Collection**: Pulls live JSON test data from multiple testing benches via REST API
+2. **Automated Report Generation**: Populates official DNVGL Excel templates using Python - 0 manual entry
+3. **Defect Analytics**: Identifies individual defect for each failed meter with error codes
+4. **Bench Performance Tracking**: Analytics engine flags which testing bench has abnormally high defect rate
+5. **Smart Alert System**: Triggers warnings when same defect occurs >10 times continuously on a bench, 
+   preventing faulty batch release
 
-### 💡 Solution Built
-Developed a Flask-based automation tool for the QC line. Engineers perform manual tests and send the results as JSON data. The system auto-populates a standardized DNVGL Excel template and instantly flags critical failures. 
-
-**Key Logic**: If a specific error occurs **more than 10 times continuously**, the system generates a high-priority alert report for the production manager to stop the line.
-
-### 🚀 Key Features
-- **JSON to Excel Engine**: Parses QC test JSON and maps data to DNVGL template.xlsx
-- **Batch Processing**: Generates individual reports for 100+ DUTs in one click
-- **Smart Alerting**: Auto-detects and flags if same error repeats >10 times in a row
-- **Web Interface**: Simple upload form for engineers to submit test data
-- **DNVGL Compliant**: Output reports match exact DNVGL certification format
-
-### 📈 Business Impact
-- **Reduced QC reporting time by 95%**: From 3 hours to under 10 minutes
-- **Prevented faulty batch shipments**: 10x continuous error rule stops bad lots early
-- **Eliminated data entry errors**: Direct JSON-to-Excel removes manual typos
-- **Faster DNVGL certification**: Standardized reports speed up audits
-
-### 🛠️ Tech Stack
-- **Backend**: Python, Flask
-- **Data Processing**: Pandas, Openpyxl, JSON
-- **Frontend**: HTML, Bootstrap
-- **Domain**: DNVGL Smart Meter Testing, Production QC
-
-### ⚙️ How to Run
-1. `pip install -r requirements.txt`
-2. `python app.py`
-3. POST JSON test data to `/upload` endpoint or use web form
-4. Download generated Excel reports with error highlights
+## Business Impact
+- **95% Time Reduction**: 3 hours manual Excel work → 10 mins automated
+- **Proactive Quality Control**: Identified faulty testing bench before 500+ meters were shipped
+- **Data-Driven Decisions**: Converted raw API logs into actionable QC insights for management
